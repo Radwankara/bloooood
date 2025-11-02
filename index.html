@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل متبرع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#b71c1c;
+      --muted:#6b6b6b;
+      --bg1:#f6f8fa;
+      --bg2:#e9f0f5;
+      --input-bg:rgba(255,255,255,0.9);
+      --radius:12px;
+      --shadow:0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    body{
+      font-family:'Cairo',sans-serif;
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      padding:20px;
+    }
+
+    .container{
+      background:rgba(255,255,255,0.9);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding:28px;
+      width:100%;
+      max-width:800px;
+    }
+
+    h1{
+      text-align:center;
+      color:var(--accent);
+      margin-bottom:16px;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    label{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    input,select,textarea{
+      padding:10px 12px;
+      border:1px solid #ddd;
+      border-radius:10px;
+      background:var(--input-bg);
+      font-size:14px;
+      width:100%;
+      box-sizing:border-box;
+    }
+
+    textarea{min-height:100px;resize:vertical}
+
+    .btn-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:8px;
+    }
+
+    button{
+      border:0;
+      border-radius:10px;
+      padding:10px 16px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .btn-next{background:var(--accent);color:white}
+    .btn-back{background:#ccc}
+    .btn-save{background:var(--accent);color:white;width:100%}
+
+    .hidden{display:none}
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    @media(max-width:600px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>تسجيل متبرع</h1>
+
+    <!-- الخطوة الأولى -->
+    <form id="step1">
+      <div class="grid">
+        <div>
+          <label for="name">الاسم الكامل</label>
+          <input type="text" id="name" required placeholder="أدخل الاسم">
+        </div>
+        <div>
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" required placeholder="example@mail.com">
+        </div>
+      </div>
+      <div>
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-next" id="nextBtn">التالي</button>
+      </div>
+    </form>
+
+    <!-- الخطوة الثانية -->
+    <form id="step2" class="hidden">
+      <div class="grid">
+        <div>
+          <label for="blood">فصيلة الدم</label>
+          <select id="blood" required>
+            <option value="">اختر فصيلة الدم</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="birth">تاريخ الميلاد</label>
+          <input type="date" id="birth">
+        </div>
+
+        <div>
+          <label for="gov">المحافظة</label>
+          <select id="gov">
+            <option>القاهرة</option>
+            <option>المنصورة</option>
+            <option>الإسكندرية</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="city">المدينة</label>
+          <input type="text" id="city" placeholder="اكتب المدينة">
+        </div>
+
+        <div>
+          <label for="mobile">رقم الهاتف</label>
+          <input type="tel" id="mobile" placeholder="مثال: 010xxxxxxxx">
+        </div>
+
+        <div>
+          <label for="prev">هل تبرعت من قبل؟</label>
+          <select id="prev"><option>اختر...</option><option>نعم</option><option>لا</option></select>
+        </div>
+      </div>
+
+      <div>
+        <label for="health">البيانات الصحية</label>
+        <textarea id="health" placeholder="هل لديك أمراض أو عمليات سابقة؟"></textarea>
+      </div>
+
+      <div>
+        <label for="notes">ملاحظات إضافية</label>
+        <textarea id="notes" placeholder="أي ملاحظات أخرى"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-back" id="backBtn">رجوع</button>
+        <button type="submit" class="btn-save">حفظ البيانات</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    nextBtn.onclick = ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value.trim();
+
+      if(!name || !email || !pass){
+        alert("من فضلك أكمل الحقول المطلوبة");
+        return;
+      }
+
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+    };
+
+    backBtn.onclick = ()=>{
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+    };
+
+    step2.onsubmit = (e)=>{
+      e.preventDefault();
+      alert("✅ تم تسجيل المتبرع بنجاح!");
+      step1.reset();
+      step2.reset();
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+    };
+  </script>
+</body>
+</html>
